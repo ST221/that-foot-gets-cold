@@ -11,7 +11,7 @@ A washing machine with one short leg explains where the sock went.
 ## Try it
 
 ```
-MAKEFUN_OUTPUT_DIR=./demo python3 main.py; cat ./demo/entry.txt
+MAKEFUN_OUTPUT_DIR=./demo python3 main.py
 ```
 
 The script checks the line for the grievance, the sock and the turn, in that order, then writes `entry.txt`. No dependencies.

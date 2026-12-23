@@ -43,8 +43,11 @@ def main():
         sys.exit("entry.txt not written: " + "; ".join(found))
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(folder, exist_ok=True)
-    with open(os.path.join(folder, "entry.txt"), "wb") as out:
+    path = os.path.join(folder, "entry.txt")
+    with open(path, "wb") as out:
         out.write(EXCUSE.encode("utf-8"))
+    print(f"{path}: {len(EXCUSE)} of {MOST} characters")
+    print(EXCUSE)
 
 
 if __name__ == "__main__":
