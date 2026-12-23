@@ -25,8 +25,14 @@ def faults(line):
         yield "quotation marks around the line"
     if " I " not in line or " my " not in line:
         yield "the machine is not speaking for itself"
-    if not line.index(GRIEVANCE) < line.index(SOCK) < line.index(TURN):
+    # find, not index: a missing part should be reported here, not crash the check
+    places = [line.find(part) for part in (GRIEVANCE, SOCK, TURN)]
+    if -1 in places:
+        yield "the grievance, the sock or the turn is missing"
+    elif places != sorted(places):
         yield "grievance, sock and turn are out of order"
+    elif places[-1] < len(line) // 2:
+        yield "the turn comes before the back half"
     if not line.endswith(TURN):
         yield "something trails after the turn"
 
