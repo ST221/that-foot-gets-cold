@@ -1,19 +1,21 @@
 """Entry for "The Funniest One-Line Excuse Your Washing Machine Gave for Eating One Sock".
 
-The machine has stood on a beer coaster since 2019. It has one cold foot and one sock.
-
-The first version only wrote the line. The brief asks for the machine's own voice, a named
-sock, a petty grievance and a turn at the end, so this one checks for each before writing.
+Second line. The first one was about a coaster under the machine's short leg. This one is about
+a name: the vacuum has one, the washing machine does not. The joke needs the name twice, once as
+the insult and once as the last word, so the script checks that before it writes the file.
 """
 
 import os
 import sys
 
 MOST = 160  # characters the gate takes
-GRIEVANCE = "a beer coaster under my short leg since 2019"
-SOCK = "one hiking sock"
-TURN = "because that foot gets cold."
-EXCUSE = f"You have had {GRIEVANCE}, and I kept {SOCK} {TURN}"
+RIVAL = "Kevin"
+SOCK = "the left dinosaur sock"
+EXCUSE = (
+    f"You named the vacuum {RIVAL}. "
+    'I\'ve done your underwear for nine years and I\'m "the washer." '
+    f"I ate {SOCK}. Ask {RIVAL}."
+)
 
 
 def faults(line):
@@ -23,18 +25,12 @@ def faults(line):
         yield "not one clean line"
     if line[:1] in "\"'":
         yield "quotation marks around the line"
-    if " I " not in line or " my " not in line:
+    if "I'm" not in line or "I ate" not in line:
         yield "the machine is not speaking for itself"
-    # find, not index: a missing part should be reported here, not crash the check
-    places = [line.find(part) for part in (GRIEVANCE, SOCK, TURN)]
-    if -1 in places:
-        yield "the grievance, the sock or the turn is missing"
-    elif places != sorted(places):
-        yield "grievance, sock and turn are out of order"
-    elif places[-1] < len(line) // 2:
-        yield "the turn comes before the back half"
-    if not line.endswith(TURN):
-        yield "something trails after the turn"
+    if line.count(RIVAL) != 2 or not line.endswith(f"{RIVAL}."):
+        yield f"{RIVAL} has to come first as the insult and last as the punchline"
+    if line.find(SOCK) < len(line) // 2:
+        yield "the confession is missing or comes before the back half"
 
 
 def main():
